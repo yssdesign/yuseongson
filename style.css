@@ -1,0 +1,150 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --accent: #111111;
+  --gutter: clamp(16px, 3vw, 40px);
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+}
+
+/* ── 상단 ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px var(--gutter);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+.header h1 { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+.header p { font-size: 14px; color: var(--muted); text-align: right; }
+
+/* ── 본문 블록 ── */
+#blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px var(--gutter);
+  padding: 16vh var(--gutter) 20vh;
+}
+.block { position: relative; grid-column: span 2; min-width: 0; }
+.block.image.half { grid-column: span 1; }
+
+.block h2 {
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  max-width: 900px;
+  white-space: pre-wrap;
+}
+.header h1, .header p, .footer p { white-space: pre-wrap; }
+.block p { max-width: 640px; white-space: pre-wrap; }
+.block figure img { display: block; width: 100%; height: auto; background: #f4f4f2; }
+.block figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); white-space: pre-wrap; }
+
+/* ── 하단 ── */
+.footer { padding: 28px var(--gutter); font-size: 12px; color: var(--muted); }
+
+/* 보기 모드에서는 빈 칸을 숨겨요 */
+body:not(.editing) .editable:empty { display: none; }
+
+/* ── 편집 모드 ── */
+.editing .editable { outline: 1px dashed transparent; outline-offset: 6px; border-radius: 2px; cursor: text; min-height: 1.2em; }
+.editing .editable:hover { outline-color: var(--line); }
+.editing .editable:focus { outline: 1px solid var(--accent); }
+.editing .editable:empty::before { content: attr(data-ph); color: #c4c4c4; }
+
+.tools { display: none; }
+.editing .tools {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  top: -34px;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.editing .block:hover .tools,
+.editing .block:focus-within .tools { opacity: 1; }
+.tools button,
+.bar button {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.tools button:hover { border-color: var(--text); }
+
+.bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  font-size: 12px;
+  max-width: calc(100vw - 32px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.bar.mini { left: auto; right: 20px; bottom: 20px; transform: none; padding: 4px; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); }
+.bar.mini button { border-color: transparent; }
+.bar button { background: transparent; color: #fff; border-color: #444; }
+.bar button:hover { border-color: #fff; }
+.bar button.primary { background: #fff; color: #111; border-color: #fff; }
+.bar .status { padding: 0 8px; color: #aaa; }
+
+.drop-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px dashed #111;
+  font-size: 16px;
+}
+.dragging .drop-hint { display: flex; }
+
+/* ── 모바일 ── */
+@media (max-width: 760px) {
+  #blocks { grid-template-columns: 1fr; gap: 48px; padding-top: 10vh; }
+  .block, .block.image.half { grid-column: span 1; }
+  .header { flex-direction: column; gap: 2px; }
+  .header p { text-align: left; }
+  .bar:not(.mini) { left: 12px; right: 12px; bottom: 12px; transform: none; max-width: none; border-radius: 18px; }
+  .bar .status { flex-basis: 100%; text-align: center; order: -1; padding: 2px 0 4px; }
+  .editing .footer { padding-bottom: 160px; }
+  .editing .tools { opacity: 1; }
+}
